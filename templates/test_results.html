@@ -29,7 +29,7 @@
         <form method="POST" action="{{ url_for('start_test', slug=slug) }}" id="startTestForm">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button class = "btn btn-primary" id="startTestButton">Take another test</button>
-            <p class = "waitMessage" id="waitMessage" hidden>Preparing your test. This can take up to 30 seconds.</p>
+            <p class = "waitMessage" id="waitMessage" hidden>Preparing your test. This usually takes 1 to 1.5 minutes and can take up to 2 minutes</p>
         </form>
         <a href = "{{ url_for('module_page', slug=slug) }}">Back to the module</a>
         <a href = "{{ url_for('dashboard') }}">Dashboard</a>
