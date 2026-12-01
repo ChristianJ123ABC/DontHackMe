@@ -11,7 +11,7 @@ import json, os, random, requests
 from datetime import datetime
 
 openRouterUrl = "https://openrouter.ai/api/v1/chat/completions"
-timeoutSeconds = 90 #TEMPORARY FOR MODEL QUESTION GENERATION
+generationTimeoutSeconds = 120
 questionCount = 5
 scenarioTypes = ["email", "sms", "call", "social", "popup"]
 promptFolder = os.path.join(os.path.dirname(__file__), "data", "prompts")
@@ -74,20 +74,29 @@ def buildPrompt(module, references, difficulty):
 # CALLING OPENROUTER API
 # - - - - - - - - - - 
 
+
+#Reads the comma separated list from environment variables and only allows free models to ensure no bill is generated.
+def getModels():
+    models = [name.strip() for name in os.getenv("OPENROUTER_MODELS", "").split(",") if name.strip()]
+    for name in models:
+        if not name.endswith(":free"):
+            raise ScenarioError("Model is not free: " + name)
+    return models
+
 #Return text of OpenRouter's reply. If it is down or unresponsive, throw an error
 def askOpenRouter(prompt):
     key = os.getenv("OPENROUTER_API_KEY")
-    model = os.getenv("OPENROUTER_MODEL")
+    models = getModels()
 
-    if not key or not model:
-        raise ScenarioError("No API key or model available")
+    if not key or not models:
+        raise ScenarioError("No API key or models available")
 
     try:
         response = requests.post(
             openRouterUrl,
             headers={"Authorization": "Bearer " + key},
-            json = {"model": model, "messages": [{"role": "user", "content": prompt}]},
-            timeout=timeoutSeconds #25 seconds before timing out
+            json = {"model": models, "messages": [{"role": "user", "content": prompt}]},
+            timeout=generationTimeoutSeconds #120 seconds before timing out
         )
     except requests.Timeout:
         raise ScenarioError("OpenRouter timed out")
@@ -98,15 +107,18 @@ def askOpenRouter(prompt):
     if response.status_code != 200:
         raise ScenarioError("http " + str(response.status_code))
 
+    #model attribute returns the model that was used in the list of models
     try:
-        reply = response.json()["choices"][0]["message"]["content"]
+        data = response.json()
+        reply = data["choices"][0]["message"]["content"]
+        usedModel = data["model"]
     except (ValueError, KeyError, IndexError, TypeError):
         raise ScenarioError("Unexpected reply format")
 
     if not isinstance(reply, str) or reply.strip() == "":
         raise ScenarioError("Empty reply")
 
-    return reply
+    return reply,usedModel
 
 
 
@@ -252,15 +264,19 @@ def checkQuestions(reply, allowedIds):
 # CALLING ALL THREE SECTIONS (CREATE AND BUILD PROMPT, CALL OPENROUTER FOR RESPONSE, VERIFY THE RESPONSE AND RETURN THE QUESTIONS)
 # - - - - - - - - - - 
 def generateQuestions(module, references, difficulty):
+    usedModel = "none"
     try:
         prompt = buildPrompt(module, references, difficulty)
-        reply = askOpenRouter(prompt)
+        reply, usedModel = askOpenRouter(prompt)
         questions = checkQuestions(reply, [reference["id"] for reference in references])
     except ScenarioError as error:
-        writeLog("FAIL module=" + module["slug"] + " difficulty=" +difficulty + " reason=" +str(error) + " model=" + str(os.getenv("OPENROUTER_MODEL")))
+        writeLog("FAIL module=" + module["slug"] + " difficulty=" +difficulty + " reason=" +str(error) + " model=" + usedModel)
         raise
 
-    writeLog("PASS module=" + module["slug"] + " difficulty=" + difficulty + " model=" + str(os.getenv("OPENROUTER_MODEL")))
+    for question in questions:
+        question["model"] = usedModel
+
+    writeLog("PASS module=" + module["slug"] + " difficulty=" + difficulty + " model=" + usedModel)
     return questions
 
 

@@ -1080,7 +1080,7 @@ def start_test(slug):
                     question["correct_index"],
                     question["explanation"],
                     question["reference_id"],
-                    os.getenv("OPENROUTER_MODEL"),
+                    question["model"]
                 ),
             )
             questionIds.append(cursor.lastrowid)
