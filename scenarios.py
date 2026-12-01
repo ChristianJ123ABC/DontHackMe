@@ -95,7 +95,7 @@ def askOpenRouter(prompt):
         response = requests.post(
             openRouterUrl,
             headers={"Authorization": "Bearer " + key},
-            json = {"model": models, "messages": [{"role": "user", "content": prompt}]},
+            json = {"models": models, "messages": [{"role": "user", "content": prompt}]},
             timeout=generationTimeoutSeconds #120 seconds before timing out
         )
     except requests.Timeout:
@@ -272,7 +272,7 @@ def generateQuestions(module, references, difficulty):
     except ScenarioError as error:
         writeLog("FAIL module=" + module["slug"] + " difficulty=" +difficulty + " reason=" +str(error) + " model=" + usedModel)
         raise
-
+        
     for question in questions:
         question["model"] = usedModel
 
