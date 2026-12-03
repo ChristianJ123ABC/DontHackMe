@@ -80,7 +80,7 @@ os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 app.secret_key = os.getenv("SECRET_KEY") 
 mysql = MySQL(app)
 
-app.config["RATELIMIT_ENABLED"] = False #NOTE: TURN ON WHEN TESTING
+app.config["RATELIMIT_ENABLED"] = True #NOTE: TURN ON WHEN TESTING
 rateLimiter = Limiter(
     get_remote_address,
     app=app,
@@ -1268,4 +1268,4 @@ def test_results(testId):
 
 #makes it so that it only runs the app when executed
 if __name__ == "__main__":
-    app.run(debug=True, host = "0.0.0.0", port=5000) #NOTE: Turn off debug=True when submitting
+    app.run(debug=False, host = "0.0.0.0", port=5000) #NOTE: Turn off debug=True when submitting
