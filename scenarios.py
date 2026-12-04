@@ -13,7 +13,7 @@ from datetime import datetime
 openRouterUrl = "https://openrouter.ai/api/v1/chat/completions"
 generationTimeoutSeconds = 120
 questionCount = 5
-scenarioTypes = ["email", "sms", "call", "social", "popup"]
+scenarioTypes = ["email", "sms", "call", "social", "popup"] #NOTE: MAKE THESE SCENARIO TYPES RANDOM FOR EACH QUESTION SO THEY DONT APPEAR IN THE SAME ORDER EACH TIME
 promptFolder = os.path.join(os.path.dirname(__file__), "data", "prompts")
 
 #Character lengths
