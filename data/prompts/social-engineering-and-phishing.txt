@@ -27,7 +27,7 @@ RULES / GUIDELINES:
 14. The correct option can only mention things that are actually written in the scenario. Don't mention a greeting, a type of link or a sender that the scenario doesn't have.
 15. In the explanation, name the warning sign directly. Don't write "the correct option", "the module text" or "Reference".
 16. Don't write options like "all of the above", "none of the above" or "both of these", because the options get shuffled.
-17. All four options must be the same kind of thing. If the question asks what the person should notice, all four options are things to notice. If it asks what to do, all four are actions. Don't start the correct option with a different word from the others.
+17. All four options must be the same kind of thing / same type as the question. If the question asks what the person should notice, all four options are things to notice. If it asks what to do, all four are actions. Don't start the correct option with a different word from the others.
 
 MODULE TEXT
 <<MODULE_TEXT>>
