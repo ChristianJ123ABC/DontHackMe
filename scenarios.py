@@ -6,7 +6,7 @@
 #raw_decode - reads the first JSON object and ignores text around it: https://docs.python.org/3/library/json.html#json.JSONDecoder.raw_decode
 #example domains for use: https://www.rfc-editor.org/info/rfc2606/
 #Timeout of 120 seconds between pieces of data (not the total time): https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts
-#Reasoning setting / reasoning tokens: https://openrouter.ai/docs/use-cases/reasoning-tokens
+#Reasoning setting / reasoning tokens: https://openrouter.ai/docs/guides/best-practices/reasoning-tokens
 
 import json, os, random, requests,time
 from datetime import datetime
@@ -96,7 +96,7 @@ def askOpenRouter(prompt,difficulty):
     if not key or not models:
         raise ScenarioError("No API key or models available")
 
-    #Reasoning has been disabled since it took over 2 minutes (120s) on average to generate a question.
+   
     body = {"models": models, "messages": [{"role": "user", "content": prompt}]}
 
     #(16 Dec): reasoning off cut easy/medium generation from 169.4 s to 8-13 s with answers still correct.
@@ -112,7 +112,7 @@ def askOpenRouter(prompt,difficulty):
             openRouterUrl,
             headers={"Authorization": "Bearer " + key},
             json=body,
-            timeout=generationTimeoutSeconds #120 seconds before timing out
+            timeout=generationTimeoutSeconds #Gives up if OpenRouter sends nothing for 120 seconds
         )
     except requests.Timeout:
         raise ScenarioError("OpenRouter timed out")
