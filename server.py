@@ -48,7 +48,8 @@
 
 import re, io, re, string, pyotp, qrcode, requests, os, base64, werkzeug, gunicorn, secrets, time
 from io import BytesIO
-from flask import Flask, render_template, redirect, url_for, request, session, flash, abort
+from flask import Flask, render_template, redirect, url_for, request, session, flash, abort, g
+import MySQLdb
 from flask_wtf.csrf import CSRFProtect, CSRFError
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_mysqldb import MySQL
@@ -1042,11 +1043,26 @@ def start_test(slug):
     references = cursor.fetchall()
 
     difficulty = nextDifficulty(session["user_id"], module["id"])
+    cursor.close()
 
     try:
         questions = generateQuestions(module, references, difficulty)
     except ScenarioError: #generic error for all OpenRouter failures
         questions = None #OpenRouter failed / reply didn't pass validation
+
+     #Generation can take 1-2 minutes and Aiven can drop an idle connection in that time (error 2013, 16 Dec).
+     #If ping() fails, remove the cached connection so flask-mysqldb opens a new one: https://github.com/alexferl/flask-mysqldb
+    try:
+        mysql.connection.ping()
+    except MySQLdb.OperationalError:
+        try:
+            mysql.connection.close()
+        except MySQLdb.Error:
+            pass
+        g.pop("mysql_db", None)
+    cursor = mysql.connection.cursor()
+
+        
 
     questionIds = []
 

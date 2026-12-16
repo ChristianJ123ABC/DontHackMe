@@ -5,15 +5,16 @@
 #json loads - used to valid output: https://docs.python.org/3/library/json.html#json.loads
 #raw_decode - reads the first JSON object and ignores text around it: https://docs.python.org/3/library/json.html#json.JSONDecoder.raw_decode
 #example domains for use: https://www.rfc-editor.org/info/rfc2606/
-#25 second wait for OpenRouter - https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts
+#Timeout of 120 seconds between pieces of data (not the total time): https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts
+#Reasoning setting / reasoning tokens: https://openrouter.ai/docs/use-cases/reasoning-tokens
 
-import json, os, random, requests
+import json, os, random, requests,time
 from datetime import datetime
 
 openRouterUrl = "https://openrouter.ai/api/v1/chat/completions"
 generationTimeoutSeconds = 120
 questionCount = 5
-scenarioTypes = ["email", "sms", "call", "social", "popup"] #NOTE: MAKE THESE SCENARIO TYPES RANDOM FOR EACH QUESTION SO THEY DONT APPEAR IN THE SAME ORDER EACH TIME
+scenarioTypes = ["email", "sms", "call", "social", "popup"]
 promptFolder = os.path.join(os.path.dirname(__file__), "data", "prompts")
 
 #Character lengths
@@ -81,31 +82,51 @@ def getModels():
     for name in models:
         if not name.endswith(":free"):
             raise ScenarioError("Model is not free: " + name)
+
+    #OpenRouter rejects a models list with more than 3 items (found in testing, 16 Dec)
+    if len(models) > 3:
+        raise ScenarioError("OPENROUTER_MODELS has more than 3 models")
     return models
 
-#Return text of OpenRouter's reply. If it is down or unresponsive, throw an error
-def askOpenRouter(prompt):
+#Return text of OpenRouter's reply, the model used, and how long / how many tokens it took. If it is down or unresponsive, throw an error
+def askOpenRouter(prompt,difficulty):
     key = os.getenv("OPENROUTER_API_KEY")
     models = getModels()
 
     if not key or not models:
         raise ScenarioError("No API key or models available")
 
+    #Reasoning has been disabled since it took over 2 minutes (120s) on average to generate a question.
+    body = {"models": models, "messages": [{"role": "user", "content": prompt}]}
+
+    #(16 Dec): reasoning off cut easy/medium generation from 169.4 s to 8-13 s with answers still correct.
+    #Kept on for hard: across 15 hard questions with reasoning off, 7 were flawed (ambiguous options, a wrong answer key,
+    #contradictions), even after prompt changes. Hard takes about 2-3 minutes but stays correct
+    if difficulty != "hard":
+        body["reasoning"] = {"enabled": False}
+
+    #Times the request (prompt sent -> reply received)
+    start = time.perf_counter()
     try:
         response = requests.post(
             openRouterUrl,
             headers={"Authorization": "Bearer " + key},
-            json = {"models": models, "messages": [{"role": "user", "content": prompt}]},
+            json=body,
             timeout=generationTimeoutSeconds #120 seconds before timing out
         )
     except requests.Timeout:
         raise ScenarioError("OpenRouter timed out")
     except requests.RequestException:
         raise ScenarioError("Network error")
+    seconds = round(time.perf_counter() - start, 1)
 
-    #429 = Limit exceeded (50 requests a day, 20 a minute).
+    #429 = Limit exceeded (50 requests a day, 20 a minute). Only OpenRouter's error message is logged (the full reply contains the account's user_id)
     if response.status_code != 200:
-        raise ScenarioError("http " + str(response.status_code))
+        try:
+            message = response.json().get("error", {}).get("message", "")
+        except (ValueError, AttributeError):
+            message = ""
+        raise ScenarioError("http " + str(response.status_code) + " " + message[:150] + " seconds=" + str(seconds))
 
     #model attribute returns the model that was used in the list of models
     try:
@@ -118,8 +139,13 @@ def askOpenRouter(prompt):
     if not isinstance(reply, str) or reply.strip() == "":
         raise ScenarioError("Empty reply")
 
-    return reply,usedModel
+    #Token counts from OpenRouter's usage field. .get() so a model that doesn't report them can't crash the test
+    usage = data.get("usage") or {}
+    outputTokens = usage.get("completion_tokens", "?")
+    reasoningTokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", "?")
 
+    stats = "seconds=" + str(seconds) + " out=" + str(outputTokens) + " reasoning=" + str(reasoningTokens)
+    return reply, usedModel, stats
 
 
 
@@ -158,13 +184,13 @@ def checkText(value, field, maxLength):
         if character.isdigit():
             digitsInARow = digitsInARow+1
             if digitsInARow >= 7:
-                raise ScenarioError(field + " has too long of a number" + character)
+                raise ScenarioError(field + " has a number with 7 or more digits")
         else:
             digitsInARow = 0 
 
     #No real URLs or email addresses (checks every word)
     for word in value.split():
-        word = word.strip(".,;:!?()[]<>\"'").lower() 
+        word = word.strip(".,;:!?()[]<>\"'“”‘’").lower()
         word = word.lstrip("$€£")
 
         #A link is allowed only if its an example address (not real)
@@ -257,6 +283,9 @@ def checkQuestions(reply, allowedIds):
             "explanation": item["explanation"],
             "reference_id": item["reference_id"]
         })
+    #The model always returns the scenario types in the order listed in the prompt (email, sms, call, social, popup),
+    #so shuffle the question order in code. Found in the manual question review (10 Dec)
+    random.shuffle(checked) 
     return checked
 
 
@@ -265,18 +294,17 @@ def checkQuestions(reply, allowedIds):
 # - - - - - - - - - - 
 def generateQuestions(module, references, difficulty):
     usedModel = "none"
+    stats = ""
     try:
         prompt = buildPrompt(module, references, difficulty)
-        reply, usedModel = askOpenRouter(prompt)
+        reply, usedModel, stats = askOpenRouter(prompt, difficulty)
         questions = checkQuestions(reply, [reference["id"] for reference in references])
     except ScenarioError as error:
-        writeLog("FAIL module=" + module["slug"] + " difficulty=" +difficulty + " reason=" +str(error) + " model=" + usedModel)
+        writeLog("FAIL module=" + module["slug"] + " difficulty=" + difficulty + " reason=" + str(error) + " model=" + usedModel + " " + stats)
         raise
-        
+
     for question in questions:
         question["model"] = usedModel
 
-    writeLog("PASS module=" + module["slug"] + " difficulty=" + difficulty + " model=" + usedModel)
+    writeLog("PASS module=" + module["slug"] + " difficulty=" + difficulty + " model=" + usedModel + " " + stats)
     return questions
-
-

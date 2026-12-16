@@ -5,30 +5,23 @@ TASK:
 Write EXACTLY 5 multiple-choice questions at <<DIFFICULTY>> difficulty. Each question gives a fictional scenario (Email, text message, phone call, social media message or a pop-up) and then asks what the person should notice or do.
 
 WHAT EACH DIFFICULTY MEANS:
-easy: The warning signs of an attacker are blatantly obvious (spelling mistakes, unknown sender, threatens or rushes the victim)
-medium: Some warning signs are obvious but some are subtle
-hard: The message seems believable and only gives one or two small details to show it's true intentions.
-Only write the questions at the difficulty's above
+easy: The warning signs are obvious, like spelling mistakes, an unknown sender, threats or rushing the person.
+medium: One warning sign is obvious and one is more subtle.
+hard: The message looks real, with correct spelling, a normal tone and a believable reason to act. Only one small detail gives it away, like a slightly wrong sender address or an unusual request from someone the person knows. Don't ask for passwords or card details outright at hard.
+Only write questions at the difficulty above.
 
-RULES / GUIDELINES:
-1. Keep everything pretend and safe. Don't include real malware, real threats or a real attack, and nothing that someone could copy and use on a real person.
-2. Any web address or email domain must end in .example, or use example.com or example.org (for instance alert.example.com or login.example). Never use a real website. Short links like bit.ly are real sites too, so write them as short.example/abc.
-3. Don't use real company, bank, shop, government or brand names (Microsoft, Apple, AIB and Revenue are all names to avoid). Make up a name instead, so we don't run into permission issues.
-4. Never write a phone, account or card number. Don't write any number with 7 or more digits, even if it's spaced out or has hyphens, like 1800-555-0199. If you need a phone number, just say "a phone number".
-5. Only use what's in the MODULE TEXT below. Don't add advice that isn't in it.
-6. Each question needs exactly 4 options, and exactly 1 of them must be correct.
-7. scenario_type must be one of: email, sms, call, social or popup. Use a mix of them across the 5 questions.
-8. Keep the scenario under 800 characters, the question under 300, each option under 200 and the explanation under 600.
-9. In the explanation, say why the correct option is right and name the warning sign the person should have spotted.
-10. reference_id is the id of the reference in the REFERENCES list that best supports the answer. Only use an id from that list.
-11. Every option should be 8 to 14 words long. Build the wrong options the same way as the correct one: an action or something to notice, plus a short reason. Write the three wrong options first, then write the correct one so it's no longer than the longest wrong option. Keep advice like "visit the official website" in the explanation, not in the options.
-12. Wrong options need to sound believable, so don't use words like never, always, all, definitely or must in them.
-13. Only ONE option may describe a real warning sign from the scenario. A wrong option must not describe a warning sign that's also in the scenario.
-14. The correct option can only mention things that are actually written in the scenario. Don't mention a greeting, a type of link or a sender that the scenario doesn't have.
-15. In the explanation, name the warning sign directly. Don't write "the correct option", "the module text" or "Reference".
-16. Don't write options like "all of the above", "none of the above" or "both of these", because the options get shuffled.
-17. All four options must be the same kind of thing / same type as the question. If the question asks what the person should notice, all four options are things to notice. If it asks what to do, all four are actions. Don't start the correct option with a different word from the others.
-18. Put every warning sign inside the message itself (the quoted text, the sender or the link) and never state a warning sign in the narration, like "The message has spelling errors" or "The sender is suspicious". If the warning sign is spelling mistakes, the quoted text must actually contain them.
+RULES / GUIDELINES
+1. Keep everything pretend and safe. That means no real malware, threats or attacks, and nothing someone could copy and use on a real person.
+2. Every web address and email domain must end in .example, or use example.com or example.org (like login.example or alert.example.com). Short links are real sites too, so write them as short.example/abc. For social media messages, write the sender as a display name, like From: Maya. Don't write usernames or handles with dots in them.
+3. Make up the names of companies, banks, shops, government bodies and brands. Don't use real ones like Microsoft, Apple, AIB or Revenue.
+4. Don't write phone, account or card numbers, or any number with 7 or more digits, even with spaces or hyphens. If you need a phone number, just write "a phone number".
+5. Only use what's in the MODULE TEXT. Don't add advice that isn't in it, in the options or the explanation.
+6. Write exactly 5 questions, each with 4 different options and exactly 1 correct. scenario_type is email, sms, call, social or popup, and the 5 questions must use at least 4 different types. Keep the scenario under 800 characters, the question under 300, each option under 200 and the explanation under 600. reference_id must be an id from the REFERENCES list. The options get shuffled, so don't write ones like "all of the above" or "none of the above".
+7. The scenario is only the message: the sender, the quoted text and any link. Every warning sign must be inside it. Don't add sentences that describe or comment on the message, like "The message has spelling errors" or "The link is a full web address". If the sign is spelling mistakes, the quoted text must actually have them. For a call, write what the caller says in quotes, like Caller: "Hello, this is...".
+8. Use a different warning sign for each of the 5 questions. Only one question can use a shortened link as its sign.
+9. All 4 options are the kind of thing the question asks for: things to notice if it asks what to notice, actions if it asks what to do. Write each option about this specific message, not a general warning sign from the module, and make every wrong option clearly false for this message. Each option is 8 to 14 words, and the correct one is no longer than the longest wrong one. Don't start the correct option with a different word from the others. Wrong options can't use never, always, all, definitely or must.10. Only the correct option describes a real warning sign from the message, and it only mentions things actually written there. Each wrong option must describe something that isn't in the message, or isn't a warning sign.
+11. The explanation says why the correct option is right, using the same warning sign that option names. Name the sign directly. Don't write "the correct option", "the module text" or "Reference". Advice like "visit the official website" goes in the explanation, not in the options.
+12. Before you reply, check each question. Is every warning sign inside the message (rule 7)? Does exactly one option have a real warning sign (rule 10)? Does the explanation match its own correct option (rule 11)? Fix any question that fails.
 MODULE TEXT
 <<MODULE_TEXT>>
 
