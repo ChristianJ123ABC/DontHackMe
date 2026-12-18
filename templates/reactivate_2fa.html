@@ -10,13 +10,13 @@
     <p>Unable to scan this code? Enter the following key into the app: {{ secret }}. <br>There should be a button that allows you enter the key, typically a + button</p>
     <p>Step 2: Enter the 6 digit code that the app shows.</p>
 
-    <form method = "POST" action = "{{ url_for('reactivate2fa_confirm') }}">
+    <form method = "POST" action = "{{ url_for('account.reactivate2fa_confirm') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label for="code">6 digit code from authenticator app:</label>
         <input type = "text" id="code" name = "code" maxlength=6 required>
         <br>
         <button type = "submit">Activate 2FA</button>
-        <a href="{{ url_for('profile')}}">Cancel</a>
+        <a href="{{ url_for('account.profile')}}">Cancel</a>
     </form>
 {% endblock %}
     

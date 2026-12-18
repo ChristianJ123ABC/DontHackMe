@@ -3,7 +3,7 @@
 {% block body_id %}login{% endblock %}
 
 {% block content %}
-    <form method="POST" action="{{ url_for('recovery') }}" class="form">
+    <form method="POST" action="{{ url_for('auth.recovery') }}" class="form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <label for="code">Recovery Code (e.g. S2LN-D52M)</label>
@@ -15,7 +15,7 @@
     </form>
 
 
-    <h3><a href="{{ url_for('login_2fa') }}">Back to authenticator code.</a></h3>
+    <h3><a href="{{ url_for('auth.login_2fa') }}">Back to authenticator code.</a></h3>
 
   
     

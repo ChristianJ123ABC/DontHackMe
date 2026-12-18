@@ -5,7 +5,7 @@
 {% block content %}
     
     <div class = "form">
-        <form method="POST" action="{{ url_for('login') }}">
+        <form method="POST" action="{{ url_for('auth.login') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             
             <label for="email">Email Address</label>
@@ -15,13 +15,13 @@
             <input type="password" name="password" id="password" class="form-control">
             <br>
             <button class="btn btn-primary w-100">Login</button>
-            <p style="text-align: center;"><a href="{{ url_for('forgot_password') }}">Forgot password?</a></p>
+            <p style="text-align: center;"><a href="{{ url_for('auth.forgot_password') }}">Forgot password?</a></p>
         </form>
     </div>
 
 
     <h2>Unsure on how to make a secure password / passphrase? 
-        Click <a class="intro" href="{{ url_for('password_generator') }}">here</a> or on the top of the website</h2>
+        Click <a class="intro" href="{{ url_for('tools.password_generator') }}">here</a> or on the top of the website</h2>
 
   
     
