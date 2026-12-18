@@ -26,7 +26,7 @@
                 <p> {{ module.description }}</p>
 
                 {% if module.what_it_is and module.how_to_spot and module.how_to_avoid %}
-                    <a class = "btn btn-primary" href="{{ url_for('module_page', slug=module.slug) }}">Read Module</a>
+                    <a class = "btn btn-primary" href="{{ url_for('learning.module_page', slug=module.slug) }}">Read Module</a>
                 {% else %}
                     <button class = "btn btn-secondary" type="button" disabled>Coming Soon</button>
                 {% endif %}

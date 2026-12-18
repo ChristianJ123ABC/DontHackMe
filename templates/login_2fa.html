@@ -3,7 +3,7 @@
 {% block body_id %}2faLogin{% endblock %}
 
 {% block content %}
-    <form method="POST" action="{{ url_for('login_2fa') }}" class="form">
+    <form method="POST" action="{{ url_for('auth.login_2fa') }}" class="form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <label for="code">6 digit code from authenticator app</label>
@@ -14,7 +14,7 @@
     </form>
 
 
-    <h3>Lost access to your authenticator? Use one of your recovery codes <a href="{{ url_for('recovery')}}">here.</a></h3>
+    <h3>Lost access to your authenticator? Use one of your recovery codes <a href="{{ url_for('auth.recovery')}}">here.</a></h3>
 
   
     

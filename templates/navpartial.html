@@ -22,18 +22,18 @@
                 <div class="drawer-body justify-content-center align-items">
                     <div class="nav navbar-nav  nav-underline gap-12 ">
                         {% if session.user_id %}
-                            <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
-                            <a class="nav-link" href="{{ url_for('module_list') }}">Modules</a>
+                            <a class="nav-link" href="{{ url_for('learning.dashboard') }}">Dashboard</a>
+                            <a class="nav-link" href="{{ url_for('learning.module_list') }}">Modules</a>
                             <a class="nav-link" href="#">URL Scanner</a> <!-- NOTE: ADD IN ONCE COMPLETE-->
-                            <a class="nav-link" href="{{ url_for('profile') }}">Profile</a>
-                            <a class="nav-link" href="{{ url_for('logout') }}">Log out</a>
-                        {% elif request.endpoint == 'recovery_codes' or request.endpoint == 'register_2fa'%}
-                            <a class="nav-link" href="{{ url_for('login') }}">Login</a>
-                            <a class="nav-link" href="{{ url_for('password_generator') }}">Password Generator</a>
+                            <a class="nav-link" href="{{ url_for('account.profile') }}">Profile</a>
+                            <a class="nav-link" href="{{ url_for('auth.logout') }}">Log out</a>
+                        {% elif request.endpoint == 'auth.register_2fa'%}
+                            <a class="nav-link" href="{{ url_for('auth.login') }}">Login</a>
+                            <a class="nav-link" href="{{ url_for('tools.password_generator') }}">Password Generator</a>
                         {% else %}
-                            <a class="nav-link" href="{{ url_for('login') }}">Login</a>
-                            <a class="nav-link" href="{{ url_for('register') }}">Sign Up</a>
-                            <a class="nav-link" href="{{ url_for('password_generator') }}">Password Generator</a>
+                            <a class="nav-link" href="{{ url_for('auth.login') }}">Login</a>
+                            <a class="nav-link" href="{{ url_for('auth.register') }}">Sign Up</a>
+                            <a class="nav-link" href="{{ url_for('tools.password_generator') }}">Password Generator</a>
                         {% endif %}
                     </div>
                 </div>

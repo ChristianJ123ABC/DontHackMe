@@ -7,7 +7,7 @@
     <h3>Change only what you need <br> (must leave username and email field filled if editing) </h3>
     <section>
         <h2>User Details</h2>
-        <form method="POST" action="{{ url_for('profile') }}" class="form" style="margin: 20px auto; padding: 70px;">
+        <form method="POST" action="{{ url_for('account.profile') }}" class="form" style="margin: 20px auto; padding: 70px;">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <label for="username">Username</label>
             <br>
@@ -26,7 +26,7 @@
             <label for="currentPassword">Current password (required)</label>
             <input type="password" id="currentPassword" name="currentPassword" required>
             <br><br>
-            <button type="submit">Save changes</button> <a href="{{ url_for('dashboard') }}" style="padding: 20px;">Cancel</a></p>
+            <button type="submit">Save changes</button> <a href="{{ url_for('learning.dashboard') }}" style="padding: 20px;">Cancel</a></p>
         </form>
     </section>  
 
@@ -39,7 +39,7 @@
         <button type = "button" data-open-dialog="regenDialog">Regenerate recovery codes</button>
 
         <dialog id = "regenDialog">
-            <form method="POST" action="{{ url_for('regenerateCodes') }}">
+            <form method="POST" action="{{ url_for('account.regenerateCodes') }}">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <h2>Regenerate recovery codes</h2>
                 <p>Your old codes will be replaced and stop working</p>
@@ -61,7 +61,7 @@
     <section>
         <h3 style="text-align: left;">Password / Passphrase Generator</h3>
         <p>Generate a secure password / passphrase that uses OWASP NIST SP800-63B-4 policy, to ensure a secure password.</p>
-        <form action="{{ url_for('password_generator') }}" id="form" style="font-size: 1rem;">
+        <form action="{{ url_for('tools.password_generator') }}" id="form" style="font-size: 1rem;">
             <input type="submit" value="Link to generator"/>
         </form>
     </section>
@@ -84,7 +84,7 @@
 
       
         <dialog id = deleteDialog>
-            <form method="POST" action="{{ url_for('delete_account') }}" id="deleteForm" class="form" style="margin: 20px auto; padding: 70px;">
+            <form method="POST" action="{{ url_for('account.delete_account') }}" id="deleteForm" class="form" style="margin: 20px auto; padding: 70px;">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <h2>DELETE ACCOUNT</h2>
                 <p>WARNING: THIS IS NOT REVERSIBLE</p>
@@ -134,7 +134,7 @@
         <button type="button" data-open-dialog="reactivateDialog">Re-enrol 2FA</button>
 
         <dialog id="reactivateDialog">
-            <form method="POST" action="{{ url_for('reactivate2fa') }}" class="form" style="margin: 20px auto; padding: 70px;">
+            <form method="POST" action="{{ url_for('account.reactivate2fa') }}" class="form" style="margin: 20px auto; padding: 70px;">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <h2>Re-activate 2FA</h2>
                 <p>Enter your password and either a current authenticator code or a recovery code.</p>

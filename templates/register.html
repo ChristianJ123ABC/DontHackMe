@@ -3,7 +3,7 @@
 {% block body_id %}register{% endblock %}
 
 {% block content %}
-    <form method="POST" action="{{ url_for('register') }}" class="form">
+    <form method="POST" action="{{ url_for('auth.register') }}" class="form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <label for="email">Email Address</label>
@@ -21,7 +21,7 @@
 
 
     <h3>Unsure on how to make a secure password / passphrase? 
-        Click <a class="intro" href="{{ url_for('password_generator') }}">here</a> or on the top of the website</h3>
+        Click <a class="intro" href="{{ url_for('tools.password_generator') }}">here</a> or on the top of the website</h3>
     
 {% endblock %}
     
