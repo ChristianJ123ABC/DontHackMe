@@ -1,17 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Recovery Codes{% endblock %}
+{% block title %}Save your recovery codes{% endblock %}
 {% block body_id %}recoveryCodes{% endblock %}
 
 {% block content %}
-    <h1>DISCLAIMER: THESE CODES WILL NOT BE SHOWN AGAIN.</h1>
-    <h1>Make sure to save these in a secure location like a password manager.</h1>
-    <ul>
-        {% for code in codes %}<li><p>{{ code }}<p></li>{% endfor %}
-    </ul>
-
-    
-    
-    
+    <div class="pageContent">
+        <h1>Save your recovery codes</h1>
+        <p><strong>These codes will not be shown again.</strong> Save them somewhere safe, such as a password manager. Each code works once if you lose your authenticator.</p>
+        <ul class="codeList">
+            {% for code in codes %}<li>{{ code }}</li>{% endfor %}
+        </ul>
+        {% if session.user_id %}
+            <a href="{{ url_for('account.profile') }}">I've saved my codes, back to my profile</a>
+        {% else %}
+            <a href="{{ url_for('auth.login') }}">I've saved my codes, continue to log in</a>
+        {% endif %}
+    </div>
 {% endblock %}
     
 {% block scripts %}

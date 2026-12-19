@@ -1,27 +1,26 @@
 {% extends "base.html" %}
-{% block title %}Login{% endblock %}
+{% block title %}Log in{% endblock %}
 {% block body_id %}login{% endblock %}
 
 {% block content %}
-    
+    <h1>Log in</h1>
     <div class = "form">
         <form method="POST" action="{{ url_for('auth.login') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             
-            <label for="email">Email Address</label>
-            <input type="email" name="email" id="email" class="form-control">
+            <label for="email">Email address</label>
+            <input type="email" name="email" id="email" class="form-control" autocomplete="email" maxlength="255" required>
             <br>
             <label for="password">Password</label>
-            <input type="password" name="password" id="password" class="form-control">
+            <input type="password" name="password" id="password" class="form-control" autocomplete="current-password" maxlength="128" required>
             <br>
-            <button class="btn btn-primary w-100">Login</button>
-            <p style="text-align: center;"><a href="{{ url_for('auth.forgot_password') }}">Forgot password?</a></p>
+            <button type="submit" class="btnPrimary w-100">Log in</button>
+            <p class="formLink"><a href="{{ url_for('auth.forgot_password') }}">Forgot password?</a></p>
         </form>
     </div>
 
 
-    <h2>Unsure on how to make a secure password / passphrase? 
-        Click <a class="intro" href="{{ url_for('tools.password_generator') }}">here</a> or on the top of the website</h2>
+    <p class="pageNote">Unsure how to make a secure password or passphrase? <a href="{{ url_for('tools.password_generator') }}">Use the password generator</a>.</p>
 
   
     

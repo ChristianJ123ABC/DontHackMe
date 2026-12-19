@@ -1,20 +1,21 @@
 {% extends "base.html" %}
 {% block title %}2FA Login{% endblock %}
-{% block body_id %}2faLogin{% endblock %}
+{% block body_id %}twoFactorLogin{% endblock %}
 
 {% block content %}
+    <h1>Enter your 2FA code</h1>
     <form method="POST" action="{{ url_for('auth.login_2fa') }}" class="form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <label for="code">6 digit code from authenticator app</label>
-        <input type="code" name="code" id="code" inputmode="numeric" maxlength="6" class="form-control">
+        <input type="text" name="code" id="code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
         <br>
-        <button class="btn btn-primary w-100">Login</button>
+        <button class="btnPrimary w-100">Login</button>
 
     </form>
 
 
-    <h3>Lost access to your authenticator? Use one of your recovery codes <a href="{{ url_for('auth.recovery')}}">here.</a></h3>
+    <p class="pageNote">Lost access to your authenticator? <a href="{{ url_for('auth.recovery') }}">Log in with a recovery code</a>.</p>
 
   
     

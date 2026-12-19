@@ -1,27 +1,28 @@
 {% extends "base.html" %}
-{% block title %}Register{% endblock %}
+{% block title %}Create an account{% endblock %}
 {% block body_id %}register{% endblock %}
 
 {% block content %}
+    <h1>Create an account</h1>
     <form method="POST" action="{{ url_for('auth.register') }}" class="form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <label for="email">Email Address</label>
-        <input type="email" name="email" id="email" class="form-control">
+         <label for="email">Email address</label>
+        <input type="email" name="email" id="email" class="form-control" autocomplete="email" maxlength="255" required>
         <br>
         <label for="username">Username</label>
-        <input type="text" name="username" id="username" class="form-control">
+        <input type="text" name="username" id="username" class="form-control" autocomplete="username" maxlength="50" required>
         <br>
         <label for="password">Password</label>
-        <input type="password" name="password" id="password" class="form-control">
-        <br>
-        <button class="btn btn-primary w-100">Register</button>
+        <!-- new-password makes it so password managers offer to generate and save one. minlength matches isPasswordValid() (NIST: at least 15) -->
+        <input type="password" name="password" id="password" class="form-control" autocomplete="new-password" minlength="15" maxlength="128" required aria-describedby="passwordHint">
+        <p id="passwordHint" class="hint">At least 15 characters in length. For passphrases, 5 or more random words is recommended.</p>
+        <button type="submit" class="btnPrimary w-100">Create account</button>
 
     </form>
 
 
-    <h3>Unsure on how to make a secure password / passphrase? 
-        Click <a class="intro" href="{{ url_for('tools.password_generator') }}">here</a> or on the top of the website</h3>
+    <p class="pageNote">Unsure how to make a secure password or passphrase? <a href="{{ url_for('tools.password_generator') }}">Use the password generator</a>.</p>
     
 {% endblock %}
     

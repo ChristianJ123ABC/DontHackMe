@@ -45,7 +45,7 @@
             </ul>
 
             <!-- One link per row-->
-            <h3>References:</h3>
+            <h2>References</h2>
             <ul class = "references">
                 {% for reference in references %}
                     <li><a href="{{ reference.url }}" target="_blank" rel="noopener noreferrer">{{ reference.source }}: {{ reference.title }}</a></li>
@@ -58,8 +58,8 @@
          {% if available %}
             <form method="POST" action="{{ url_for('learning.start_test', slug=module.slug) }}" id ="startTestForm">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button class = "btn btn-primary" id="startTestButton">Take the test</button>
-                <p class = "waitMessage" id="waitMessage" hidden>Generating your test. Easy and medium tests take about 10-30 seconds; hard tests can take up to 4 minutes. Hard tests take longer because they're checked more carefully</p>
+                <button class="btnPrimary" id="startTestButton">Take the test</button>
+                <p class="waitMessage" id="waitMessage" role="status" data-message="Generating your test. Easy and medium tests take about 10-30 seconds; hard tests can take up to 4 minutes. Hard tests take longer because they're checked more carefully"></p>
             </form>
         {% endif %}
         <a href = "{{ url_for('learning.module_list') }}">Back to modules</a>
