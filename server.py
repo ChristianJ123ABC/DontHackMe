@@ -147,4 +147,4 @@ def handle_csrf_error(e):
 
 #makes it so that it only runs the app when executed
 if __name__ == "__main__":
-    app.run(debug=True, host = "0.0.0.0", port=5000) 
+    app.run(debug=False, host = "0.0.0.0", port=5000) 
