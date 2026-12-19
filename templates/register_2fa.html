@@ -3,20 +3,22 @@
 {% block body_id %}twoFactorSetup{% endblock %}
 
 {% block content %}
-	<h1>Set up two-factor authentication</h1>
-    <p>Step 1: Download an authenticator app, such as Google Authenticator, and scan this QR code.</p>
+    <div class="pageContent">
+        <h1>Set up two-factor authentication</h1>
+        <p>Step 1: Download an authenticator app, such as Google Authenticator, and scan this QR code.</p>
 
-    <img src="data:image/png;base64, {{ qr_code }}" id="twoFactorQR" alt="QR code to scan with your authenticator app" width="300" height="300">
-    <p>Unable to scan this code? Enter the following key into the app: {{ secret }}. <br>There should be a button that allows you enter the key, typically a + button</p>
-    <p>Step 2: Enter the 6 digit code that the app shows.</p>
-    <form method="POST" action="{{ url_for('auth.register_2fa') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <img src="data:image/png;base64, {{ qr_code }}" id="twoFactorQR" alt="QR code to scan with your authenticator app" width="300" height="300">
+        <p>Unable to scan this code? Enter the following key into the app: {{ secret }}. <br>There should be a button that allows you enter the key, typically a + button</p>
+        <p>Step 2: Enter the 6 digit code that the app shows.</p>
+        <form method="POST" action="{{ url_for('auth.register_2fa') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <label for="code">6 digit code from your authenticator app</label>
-        <input type="text" id="code" name="code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
-        <br>
-        <button type="submit" class="btn btn-primary">Activate 2FA</button>
-    </form>
+            <label for="code">6 digit code from your authenticator app</label>
+            <input type="text" id="code" name="code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+            <br>
+            <button type="submit" class="btnPrimary">Activate 2FA</button>
+        </form>
+    </div>
 {% endblock %}
     
 {% block scripts %}

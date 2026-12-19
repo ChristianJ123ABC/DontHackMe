@@ -3,21 +3,23 @@
 {% block body_id %}twoFactorReactivate{% endblock %}
 
 {% block content %}
-    <h1>Set up a new authenticator</h1>
-    <p>Step 1: Download and open an authenticator app such as Google Authenticator from the App Store / Play Store and scan this QR code</p>
+    <div class="pageContent">
+        <h1>Set up a new authenticator</h1>
+        <p>Step 1: Download and open an authenticator app such as Google Authenticator from the App Store / Play Store and scan this QR code</p>
 
-    <img src="data:image/png;base64, {{ qr_code }}" alt="QR code to scan with your authenticator app" width="300" height="300">
-    <p>Unable to scan this code? Enter the following key into the app: {{ secret }}. <br>There should be a button that allows you enter the key, typically a + button</p>
-    <p>Step 2: Enter the 6 digit code that the app shows.</p>
+        <img src="data:image/png;base64, {{ qr_code }}" alt="QR code to scan with your authenticator app" width="300" height="300">
+        <p>Unable to scan this code? Enter the following key into the app: {{ secret }}. <br>There should be a button that allows you enter the key, typically a + button</p>
+        <p>Step 2: Enter the 6 digit code that the app shows.</p>
 
-    <form method = "POST" action = "{{ url_for('account.reactivate2fa_confirm') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label for="code">6 digit code from authenticator app:</label>
-        <input type="text" id="code" name="code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
-        <br>
-        <button type="submit" class="btn btn-primary">Activate 2FA</button>
-        <a href="{{ url_for('account.profile')}}">Cancel</a>
-    </form>
+        <form method = "POST" action = "{{ url_for('account.reactivate2fa_confirm') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="code">6 digit code from authenticator app:</label>
+            <input type="text" id="code" name="code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+            <br>
+            <button type="submit" class="btnPrimary">Activate 2FA</button>
+            <a href="{{ url_for('account.profile')}}" class="cancelLink">Cancel</a>
+        </form>
+    </div>
 {% endblock %}
     
 {% block scripts %}

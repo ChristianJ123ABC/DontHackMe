@@ -5,160 +5,151 @@
 {% block content %}
     <h1>Profile</h1>
     <p class="pageNote">Change only what you need. Keep the username and email filled in when editing.</p>
-    <section>
-        <h2 class="center">User Details</h2>
-        <form method="POST" action="{{ url_for('account.profile') }}" class="form" class="form profileForm">
+
+    <!-- USER DETAILS -->
+    <section aria-labelledby="detailsTitle">
+        <h2 id="detailsTitle">User details</h2>
+        <form method="POST" action="{{ url_for('account.profile') }}" class="form profileForm">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            
             <label for="username">Username</label>
-            <br>
-            <input type="text" id="username" name="username" autocomplete="username" value="{{ username }}" maxlength="50" required>
-            <br>
+            <input type="text" id="username" name="username" class="form-control" autocomplete="username" value="{{ username }}" maxlength="50" required>
+
             <label for="email">Email</label>
-            <br>
-            <input type="email" id="email" name="email" autocomplete="email" value="{{ email }}" maxlength="255" required>
-            <br>
+            <input type="email" id="email" name="email" class="form-control" autocomplete="email" value="{{ email }}" maxlength="255" required>
+
             <label for="password">New password (optional)</label>
-            <input type="password" id="password" name="password" autocomplete="new-password" minlength="15" maxlength="128" aria-describedby="newPasswordHint">
+            <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" minlength="15" maxlength="128" aria-describedby="newPasswordHint">
             <p id="newPasswordHint" class="hint">Leave blank to keep your current password. At least 15 characters.</p>
-            <br>
-            <label for="confirmPassword" autocomplete="new-password" maxlength="128">Confirm new password</label>
-            <input type="password" id="confirmPassword" name="confirmPassword" >
-            <br>
-            <label for="currentPassword" autocomplete="current-password" maxlength="128">Current password (required)</label>
-            <input type="password" id="currentPassword" name="currentPassword" required>
-            <br><br>
-            <button type="submit">Save changes</button> <a href="{{ url_for('learning.dashboard') }}" class="cancelLink">Cancel</a>
+
+            <label for="confirmPassword">Confirm new password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" autocomplete="new-password" maxlength="128">
+
+            <label for="currentPassword">Current password (required)</label>
+            <input type="password" id="currentPassword" name="currentPassword" class="form-control" autocomplete="current-password" maxlength="128" required>
+
+            <div class="formButtons">
+                <button type="submit" class="btnPrimary">Save changes</button>
+                <a href="{{ url_for('learning.dashboard') }}" class="cancelLink">Cancel</a>
+            </div>
         </form>
-    </section>  
+    </section>
 
 
-    <!-- REGENERATE RECOVERY CODES -->
-    <section>
-        <h2>Security</h2>
-        <h3>Recovery Codes</h3>
+    <!-- SECURITY: RECOVERY CODES -->
+    <section aria-labelledby="securityTitle">
+        <h2 id="securityTitle">Security</h2>
+        <h3>Recovery codes</h3>
         <p>Generate 8 new recovery codes. You will need to save the new codes in a safe place.</p>
-        <button type = "button" data-open-dialog="regenDialog">Regenerate recovery codes</button>
+        <button type="button" data-open-dialog="regenDialog">Regenerate recovery codes</button>
 
         <dialog id="regenDialog" aria-labelledby="regenTitle">
-            <form method="POST" action="{{ url_for('account.regenerateCodes') }}">
+            <form method="POST" action="{{ url_for('account.regenerateCodes') }}" class="form profileForm">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <h2 id="regenTitle">Regenerate recovery codes</h2>
-                <p>Your old codes will be replaced and stop working</p>
+                <p>Your old codes will be replaced and stop working.</p>
 
-                <label for="codePassword" autocomplete="current-password" maxlength="128">Current password (required)</label>
-                <input type="password" id="codePassword" name="password" required>
-                <br><br>
-                <button type="button" data-close-dialog="regenDialog">Cancel</button>
-                <button type="submit">Regenerate Recovery Codes</button><br>
+                <label for="codePassword">Current password (required)</label>
+                <input type="password" id="codePassword" name="password" class="form-control" autocomplete="current-password" maxlength="128" required>
+
+                <div class="formButtons">
+                    <button type="button" data-close-dialog="regenDialog">Cancel</button>
+                    <button type="submit" class="btnPrimary">Regenerate recovery codes</button>
+                </div>
             </form>
         </dialog>
 
-
-
-
-     <!-- PASSWORD / PASSPHRASE GENERATOR-->
-    </section>
-    <br><br>
-    <section>
-        <h3>Password / Passphrase Generator</h3>
-        <p>Generate a secure password / passphrase that uses NIST's SP800-63B-4 policy, to ensure a secure password.</p>
-        <a class="btn" href="{{ url_for('tools.password_generator') }}">Open the password generator</a>
-    </section>
-    <br><br>
-
-
-    <!-- DELETE ACCOUNT -->
-    <section>
-        <h3>Delete account</h3>
-        <p>Permanently deletes your account, scores and recovery codes. This cannot be undone.</p>
-        <button type="button" id="openDeleteForm">Delete account</button>
-    </section>
-
-    <section>
-        <!-- Dialog for confirming account deletion -->
-        <dialog id="unsureDialog" aria-labelledby="unsureTitle">
-            <h2 id="unsureTitle">Are you sure you want to proceed? This process is not reversible.</h2>
-            <button type="button" data-close-dialog="unsureDialog">Cancel</button>
-            <button type="button" id="proceed">Proceed with deletion</button>
-        </dialog>
-
-      
-        <dialog id="deleteDialog" aria-labelledby="deleteTitle">
-            <form method="POST" action="{{ url_for('account.delete_account') }}" id="deleteForm" class="form" class="form profileForm">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <h2 id="deleteTitle">Delete account</h2>
-                <p><strong>Warning: This is not reversible</strong></p>
-                <p>This will permanently delete your account, removing all attempt history, recovery codes, and URL scan history.</p>
-
-                <label for="deleteEmail" autocomplete="email">Email</label>
-                <br>
-                <input type="email" id="deleteEmail" name="email" maxlength="255" required>
-                <br>
-                <br>
-                <label for="deletePassword" autocomplete="current-password">Current password</label>
-                <input type="password" id="deletePassword" name="password" maxlength="128" required>
-                <br>
-                <br>
-                <label for="deleteRecoveryCode" autocomplete="off">Recovery code</label>
-                <input type="text" id="deleteRecoveryCode" name="recoveryCode" maxlength="9" placeholder="e.g. S2LN-D52M" required>
-                <br>
-                <br>
-                <label for="deleteTOTP" inputmode="numeric" autocomplete="one-time-code">Two-factor authentication code</label>
-                <input type="text" id="deleteTOTP" name="totpCode" required maxlength="6">
-                <br>
-                <br>
-                <label for="confirmText">Type DELETE to confirm</label>
-                <input type="text" id="confirmText" oninput="this.value = this.value.toUpperCase()" maxlength="6" name="confirmText" placeholder="DELETE" required>
-                <br>
-                <label for="understand">
-                    <input type="checkbox" id="understand" name="understand" value="confirmed" required>
-                    I understand that I am deleting my account permanently
-                </label>
-                <br><br>
-                <button type ="button" id="closeDeleteForm">Cancel</button>
-
-                <button type="submit" id="confirmDelete" disabled>Delete account</button>
-                
-            </form>
-        </dialog>
-    </section>
-
-
-
-
-     <!-- RE-ACTIVATE 2FA -->
-    <section>
-        <br><br>
+        <!-- RE-ACTIVATE 2FA -->
         <h3>Re-activate two-factor authentication</h3>
         <p>Move your authenticator to a new device. Your old authenticator keeps working until you confirm the new one.</p>
         <button type="button" data-open-dialog="reactivateDialog">Re-enrol 2FA</button>
 
         <dialog id="reactivateDialog" aria-labelledby="reactivateTitle">
-            <form method="POST" action="{{ url_for('account.reactivate2fa') }}" class="form" class="form profileForm">
+            <form method="POST" action="{{ url_for('account.reactivate2fa') }}" class="form profileForm">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <h2 id="reactivateTitle">Re-activate 2FA</h2>
                 <p>Enter your password and either a current authenticator code or a recovery code.</p>
 
-                <label for="reactivatePassword" autocomplete="current-password">Current password (required)</label>
-                <input type="password" id="reactivatePassword" name="password" maxlength="128" required>
-                <br>
-                <label for="reactivateTOTP" inputmode="numeric" autocomplete="one-time-code">Authenticator code</label>
-                <input type="text" id="reactivateTOTP" name="totpCode" maxlength="6">
-                <br>
-                <label for="reactivateRecovery" autocomplete="off">Or a valid recovery code</label>
-                <input type="text" id="reactivateRecovery" name="recoveryCode" maxlength="9" placeholder="e.g. S2LN-D52M">
-                <br><br>
-                <button type="button" data-close-dialog="reactivateDialog">Cancel</button>
-                <button type="submit">Re-activate 2FA</button>
+                <label for="reactivatePassword">Current password (required)</label>
+                <input type="password" id="reactivatePassword" name="password" class="form-control" autocomplete="current-password" maxlength="128" required>
+
+                <label for="reactivateTOTP">Authenticator code</label>
+                <input type="text" id="reactivateTOTP" name="totpCode" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+
+                <label for="reactivateRecovery">Or a valid recovery code</label>
+                <input type="text" id="reactivateRecovery" name="recoveryCode" class="form-control" autocomplete="off" maxlength="9" placeholder="e.g. S2LN-D52M">
+
+                <div class="formButtons">
+                    <button type="button" data-close-dialog="reactivateDialog">Cancel</button>
+                    <button type="submit" class="btnPrimary">Re-activate 2FA</button>
+                </div>
             </form>
         </dialog>
     </section>
-    
+
+
+    <!-- PASSWORD / PASSPHRASE GENERATOR -->
+    <section aria-labelledby="toolsTitle">
+        <h2 id="toolsTitle">Password tools</h2>
+        <p>Generate a secure password or passphrase that follows NIST SP 800-63B-4.</p>
+        <a class="btn" href="{{ url_for('tools.password_generator') }}">Open the password generator</a>
+    </section>
+
+
+    <!-- DELETE ACCOUNT -->
+    <section aria-labelledby="deleteSectionTitle">
+        <h2 id="deleteSectionTitle">Delete account</h2>
+        <p>Permanently deletes your account, scores and recovery codes. This cannot be undone.</p>
+        <button type="button" id="openDeleteForm" class="btnDanger">Delete account</button>
+
+        <!-- Dialog for confirming account deletion -->
+        <dialog id="unsureDialog" aria-labelledby="unsureTitle">
+            <h2 id="unsureTitle">Are you sure you want to proceed? This process is not reversible.</h2>
+            <div class="formButtons">
+                <button type="button" data-close-dialog="unsureDialog">Cancel</button>
+                <button type="button" id="proceed">Proceed with deletion</button>
+            </div>
+        </dialog>
+
+        <dialog id="deleteDialog" aria-labelledby="deleteTitle">
+            <form method="POST" action="{{ url_for('account.delete_account') }}" id="deleteForm" class="form profileForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <h2 id="deleteTitle">Delete account</h2>
+                <p><strong>Warning: this is not reversible.</strong></p>
+                <p>This will permanently delete your account, removing all attempt history, recovery codes, and URL scan history.</p>
+
+                <label for="deleteEmail">Email</label>
+                <input type="email" id="deleteEmail" name="email" class="form-control" autocomplete="email" maxlength="255" required>
+
+                <label for="deletePassword">Current password</label>
+                <input type="password" id="deletePassword" name="password" class="form-control" autocomplete="current-password" maxlength="128" required>
+
+                <label for="deleteRecoveryCode">Recovery code</label>
+                <input type="text" id="deleteRecoveryCode" name="recoveryCode" class="form-control" autocomplete="off" maxlength="9" placeholder="e.g. S2LN-D52M" required>
+
+                <label for="deleteTOTP">Two-factor authentication code</label>
+                <input type="text" id="deleteTOTP" name="totpCode" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+
+                <label for="confirmText">Type DELETE to confirm</label>
+                <input type="text" id="confirmText" name="confirmText" class="form-control" oninput="this.value = this.value.toUpperCase()" maxlength="6" placeholder="DELETE" required>
+
+                <label for="understand" class="checkLabel">
+                    <input type="checkbox" id="understand" name="understand" value="confirmed" required>
+                    I understand that I am deleting my account permanently
+                </label>
+
+                <div class="formButtons">
+                    <button type="button" id="closeDeleteForm">Cancel</button>
+                    <button type="submit" id="confirmDelete" disabled>Delete account</button>
+                </div>
+            </form>
+        </dialog>
+    </section>
+
 {% endblock %}
-    
+
 {% block scripts %}
     <!-- Script for popups for regenerate codes, re-activate 2FA and delete account -->
-    <script src="{{ url_for('static', filename='profile.js') }}"></script>  
+    <script src="{{ url_for('static', filename='profile.js') }}"></script>
 {% endblock %}
-
-

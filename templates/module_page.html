@@ -58,7 +58,7 @@
          {% if available %}
             <form method="POST" action="{{ url_for('learning.start_test', slug=module.slug) }}" id ="startTestForm">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button class = "btn btn-primary" id="startTestButton">Take the test</button>
+                <button class="btnPrimary" id="startTestButton">Take the test</button>
                 <p class="waitMessage" id="waitMessage" role="status" data-message="Generating your test. Easy and medium tests take about 10-30 seconds; hard tests can take up to 4 minutes. Hard tests take longer because they're checked more carefully"></p>
             </form>
         {% endif %}
