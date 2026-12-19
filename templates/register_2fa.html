@@ -1,20 +1,21 @@
 {% extends "base.html" %}
-{% block title %}2FA Verification{% endblock %}
-{% block body_id %}2faVerify{% endblock %}
+{% block title %}Set up two-factor authentication{% endblock %}
+{% block body_id %}twoFactorSetup{% endblock %}
 
 {% block content %}
-    <h2>Step 1: Download and open an authenticator app such as Google Authenticator from the App Store / Play Store and scan this QR code</h2>
+	<h1>Set up two-factor authentication</h1>
+    <p>Step 1: Download an authenticator app, such as Google Authenticator, and scan this QR code.</p>
 
-    <img src = "data:image/png;base64, {{ qr_code }}" id="2fasetup" alt = "QR Code for authenticator app" width="500" height="600">
+    <img src="data:image/png;base64, {{ qr_code }}" id="twoFactorQR" alt="QR code to scan with your authenticator app" width="300" height="300">
     <p>Unable to scan this code? Enter the following key into the app: {{ secret }}. <br>There should be a button that allows you enter the key, typically a + button</p>
     <p>Step 2: Enter the 6 digit code that the app shows.</p>
-    <form method = "POST" action = "/register/2fa">
+    <form method="POST" action="{{ url_for('auth.register_2fa') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <label for="code">6 digit code from authenticator app:</label>
-        <input type = "text" name = "code" maxlength=6 required>
+        <label for="code">6 digit code from your authenticator app</label>
+        <input type="text" id="code" name="code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
         <br>
-        <button type = "submit">Activate 2FA</button>
+        <button type="submit" class="btn btn-primary">Activate 2FA</button>
     </form>
 {% endblock %}
     

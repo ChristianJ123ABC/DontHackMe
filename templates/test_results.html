@@ -6,7 +6,7 @@
     <div class = "testContent">
         <h1>Test results: {{ moduleName }}</h1>
         <h2>Score: {{ correctCount }} of {{ total }} ({{ score }}%)</h2>
-        <p>Difficulty of this test: {{ difficulty }} <br> Difficulty of your next test: {{ nextDifficulty }}</p>
+        <p>Difficulty of this test: {{ difficulty|capitalize }} <br> Difficulty of your next test: {{ nextDifficulty|capitalize }}</p>
 
         <!-- One card per question, in the order they were asked -->
         {% for result in results %}
@@ -29,7 +29,7 @@
         <form method="POST" action="{{ url_for('learning.start_test', slug=slug) }}" id="startTestForm">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button class = "btn btn-primary" id="startTestButton">Take another test</button>
-            <p class = "waitMessage" id="waitMessage" hidden>Generating your next test. Easy and medium tests take about 10-30 seconds; hard tests can take up to 4 minutes. Hard tests take longer because they're checked more carefully</p>
+            <p class="waitMessage" id="waitMessage" role="status" data-message="Generating your next test. Easy and medium tests take about 10-30 seconds; hard tests can take up to 4 minutes. Hard tests take longer because they're checked more carefully"></p>
         </form>
         <a href = "{{ url_for('learning.module_page', slug=slug) }}">Back to the module</a>
         <a href = "{{ url_for('learning.dashboard') }}">Dashboard</a>

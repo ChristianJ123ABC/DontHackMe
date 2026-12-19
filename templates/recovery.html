@@ -1,13 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Recovery Codes{% endblock %}
-{% block body_id %}login{% endblock %}
+{% block title %}Log in with a recovery code{% endblock %}
+{% block body_id %}recoveryLogin{% endblock %}
 
 {% block content %}
+    <h1>Log in with a recovery code</h1>
     <form method="POST" action="{{ url_for('auth.recovery') }}" class="form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <label for="code">Recovery Code (e.g. S2LN-D52M)</label>
-        <input type="code" name="code" id="code" class="form-control" maxlength="9">
+        <label for="code">Recovery code (for example S2LN-D52M)</label>
+        <input type="text" name="code" id="code" class="form-control" maxlength="9" autocomplete="off" required>
         <br>
 
         <button class="btn btn-primary w-100">Login</button>
@@ -15,7 +16,7 @@
     </form>
 
 
-    <h3><a href="{{ url_for('auth.login_2fa') }}">Back to authenticator code.</a></h3>
+    <p class="pageNote"><a href="{{ url_for('auth.login_2fa') }}">Back to the authenticator code</a></p>
 
   
     

@@ -8,7 +8,7 @@
         <h1>Question {{ number }} of {{ total }}</h1>
         <progress value="{{ number }}" max="{{ total }}" aria-label="Question {{ number }} of {{ total }}"></progress>
 
-        <p class = "testChips"><span>Difficulty: {{ difficulty }}</span><span>Type: {{ scenarioType }}</span></p>
+        <p class="testChips"><span>Difficulty: {{ difficulty|capitalize }}</span><span>Type: {{ scenarioNames.get(scenarioType, scenarioType) }}</span></p>
 
         
         <p><strong>Fictional scenario. Do not click or reply.</strong></p>

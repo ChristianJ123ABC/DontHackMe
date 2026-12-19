@@ -1,9 +1,15 @@
-<div class = "flash">
-    {% with messages = get_flashed_messages(with_categories = true)%}
-        {% if messages %}
-            {% for category, message in messages %}
-                <div class = "alert-{{ category }}"><h2>{{ message }}</h2></div>
-            {% endfor %}
-        {% endif %}
+<!-- SOURCES:
+    Flash messages as status messages: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+    screen reader statuses: role="alert": read out straight away (errors). role="status": read out when the screen reader pauses
+    https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/alert_role
+    https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/status_role
+-->
+<div class="flash">
+    {% with messages = get_flashed_messages(with_categories = true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" role="{% if category == 'danger' %}alert{% else %}status{% endif %}">
+                <p>{{ message }}</p>
+            </div>
+        {% endfor %}
     {% endwith %}
 </div>

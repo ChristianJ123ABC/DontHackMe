@@ -53,6 +53,7 @@ from datetime import timedelta
 from flask import Flask, render_template, redirect, url_for, request, flash
 from flask_wtf.csrf import CSRFError
 from dotenv import load_dotenv
+from scenarios import scenarioNames
 
 load_dotenv(override=True) #before the imports below, because security.py and scenarios.py read .env
 
@@ -63,6 +64,10 @@ from routes.account import accountBlueprint
 from routes.auth import authBlueprint
 
 app = Flask(__name__, template_folder='templates')
+
+#Jinja globals: every template can use scenarioNames without each route passing it
+#https://jinja.palletsprojects.com/en/stable/api/#the-global-namespace
+app.jinja_env.globals["scenarioNames"] = scenarioNames
 app.config['MYSQL_HOST'] = os.getenv('MYSQL_HOST')
 app.config['MYSQL_USER'] = os.getenv('MYSQL_USER')
 app.config['MYSQL_PASSWORD'] = os.getenv('MYSQL_PASSWORD')
@@ -142,4 +147,4 @@ def handle_csrf_error(e):
 
 #makes it so that it only runs the app when executed
 if __name__ == "__main__":
-    app.run(debug=False, host = "0.0.0.0", port=5000) 
+    app.run(debug=True, host = "0.0.0.0", port=5000) 
